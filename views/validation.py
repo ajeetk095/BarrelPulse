@@ -2,19 +2,19 @@ import pandas as pd
 import streamlit as st
 
 from core import gwp3_config as G
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
-ui.page_header("Validation & replication of Alvi (2018) §4.3", "What was replicated, what was not, and the verdict — with adjustable settings.", "Replication")
+ui.page_header("Validation & replication of Alvi (2018) §4.3", "What was replicated, what was not, and the verdict — with adjustable settings.", "Analytics")
 ui.callout("warn", "Replication verdict", G.REPLICATION_VERDICT)
-cfg = U.sim_controls("val", "report", groups=("split", "bn", "design"))
-res = U.safe_run(cfg)
+cfg = ctl.sim_controls("val", "report", groups=("split", "bn", "design"))
+res = ctl.safe_run(cfg)
 if res is None:
     st.stop()
 a, r = G.ALVI_VERIFIED, G.RECORDED_NOTEBOOK
 tab = pd.DataFrame({"Alvi (2018) — verified in PDF": [f"{a['val_accuracy_pct']:.1f}%", f"{a['test_accuracy_pct']:.1f}%", f"{a['test_n']} obs"],
                     "Group notebook — recorded": [f"{100*r['val_accuracy']:.2f}%", f"{100*r['test_accuracy']:.2f}%", "25 obs"],
-                    "This app — computed (current settings)": [U.pct(res.metrics['val']['accuracy']), U.pct(res.metrics['test']['accuracy']), f"{res.metrics['test']['n']} obs"]},
+                    "This app — computed (current settings)": [ui.pct(res.metrics['val']['accuracy']), ui.pct(res.metrics['test']['accuracy']), f"{res.metrics['test']['n']} obs"]},
                    index=["Validation accuracy", "Test accuracy", "Test size"])
 st.dataframe(tab, width="stretch")
 ui.callout("note", "Why they are not comparable", "Different sample, Gaussian two-feature HMM vs Alvi's per-series binary-difference HMM, tertile discretisation, no OPEC node. Alvi's error uses `np.roll(pred, 1)`.")

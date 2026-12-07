@@ -134,3 +134,17 @@ def test_no_secrets_in_source():
     pat = re.compile(r"(api[_-]?key|secret|password)\s*=\s*['\"][A-Za-z0-9]{12,}", re.I)
     for f in glob.glob(os.path.join(ROOT, "**", "*.py"), recursive=True):
         assert not pat.search(open(f, errors="ignore").read()), f
+
+
+def test_predict_unseen_parent_config_uses_marginal():
+    """PGM-01: an unseen parent combination must not silently predict the first class."""
+    import pandas as pd
+    from core import bn_engine as B, gwp3_pipeline as P
+    rows = [("x", "u", "Bull")] * 6 + [("y", "w", "Bull")] * 6 + [("x", "w", "Bear")] * 2
+    d = pd.DataFrame(rows, columns=["A", "B", "WTI_Regime"])
+    bn = B.BNModel(d, list(d.columns), {("A", "WTI_Regime"), ("B", "WTI_Regime")}, [], max_parents=2)
+    bn = B.fit_cpds(bn, 1.0)
+    marginal = pd.Series({"Bear": 0.1, "Stagnant": 0.1, "Bull": 0.8})
+    block = pd.DataFrame([("y", "u", "Bull")], columns=["A", "B", "WTI_Regime"])   # (y,u) never seen
+    preds, probs, nfb = P.predict(bn, block, marginal)
+    assert nfb == 1 and preds.iloc[0] == "Bull"

@@ -2,7 +2,7 @@
 
 MScFE 660 Risk Management · Group 14660 · Developer: Ajeet Kumar. Academic research; **not investment advice**.
 
-*BarrelPulse* (the GWP3 evolution of the CrudeCortex GWP2 project) — HMM regimes + Bayesian networks for crude oil: results, interactive simulations, 3D charts and a live monitor. Dark, colourful Streamlit app.
+*BarrelPulse* (the GWP3 evolution of the CrudeCortex GWP2 project) — HMM regimes + Bayesian networks for crude oil: results, interactive simulations, 3D charts and a live monitor — plus **Global Market Simulation**: live prices of the world's 100 largest companies, filters by country / sector / time range, and Monte-Carlo portfolio risk (VaR, CVaR, drawdown). Dark Streamlit app with one design system.
 
 ## Quick start
 ```bash
@@ -20,4 +20,12 @@ See `docs/DEPLOYMENT.md`. Optional secrets (`FRED_API_KEY`, `EIA_API_KEY`) go in
 * Live fetching could not be exercised from the build sandbox (outbound network blocked); it is covered by mocked tests and graceful-degradation tests.
 
 ## Layout
-`app.py` · `views/` (14 pages) · `core/` (pipeline, engines, charts, live monitor) · `tests/` · `notebooks/` · `docs/` · `documents/` · `archive/draft_v0/` · `data/fred/` · `.github/workflows/ci.yml`
+```
+app.py            entry: page config, theme, header, router, footer (nothing else)
+views/            one file per page (17 pages)
+ui/               design system (theme), components, controls, layout (header/footer), navigation registry, market charts
+services/market/  top-100 universe, live data + FX alignment, Monte-Carlo engine — no Streamlit imports
+core/             regime analytics: pipeline, HMM / Bayesian-network engines, data sources, charts, live oil monitor
+data/             fred/ (bundled snapshot) · universe/ (global top-100, dated reference list)
+tests/  docs/  notebooks/  documents/  scripts/  .github/workflows/ci.yml
+```

@@ -38,6 +38,8 @@ TAGLINE = "Read the regime. Feel the barrel."
 COURSE = "MScFE 660 — Risk Management"
 ASSIGNMENT = "Group Work Project 3 (GWP3)"
 GROUP = "Group 14660"
+APP_NAME = "BarrelPulse"
+APP_VERSION = "4.0.0"
 TOPIC = "Hidden Markov Models and Bayesian Networks for Crude Oil Price Regime Detection"
 GITHUB_REPO = "https://github.com/ajeetk095/BarrelPulse"
 
@@ -210,24 +212,23 @@ DEFAULT_RUN = RunConfig()
 # Design tokens
 # --------------------------------------------------------------------------
 THEME = {
-    "bg": "#0A0D10",          # deep petroleum black
-    "surface": "#11161B",     # dark charcoal
-    "surface2": "#182028",
-    "border": "#27313A",
-    "text": "#ECEFF1",
-    "muted": "#9AA7B1",
-    "accent": "#E8A33D",      # refined amber
-    "accent_dim": "#B07A22",
-    "gold": "#C9A45C",        # oil-gold
-    "bull": "#5DB37E",
-    "bear": "#D4574C",
-    "stagnant": "#C8B26A",
-    "info": "#6FA8DC",
+    "bg": "#0B0F14",          # page background
+    "surface": "#111820",     # cards, panels
+    "surface2": "#18212B",    # raised / hover
+    "border": "#2A3642",
+    "text": "#ECEFF1",        # 15:1 on bg
+    "muted": "#A8B3BD",       # 8:1 on surface (WCAG AAA for body text)
+    "accent": "#22D3EE",      # the single brand accent (cyan)
+    "accent_dim": "#0E7490",
+    "gold": "#FBBF24",        # warnings / highlights
+    "bull": "#34D399",
+    "bear": "#F87171",
+    "stagnant": "#E3B341",
+    "info": "#60A5FA",
 }
 REGIME_COLORS = {"Bull": THEME["bull"], "Bear": THEME["bear"], "Stagnant": THEME["stagnant"]}
-FONT_STACK = ("'IBM Plex Sans', 'Inter', -apple-system, 'Segoe UI', Roboto, "
-              "'Helvetica Neue', Arial, sans-serif")
-MONO_STACK = "'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace"
+FONT_STACK = ("'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif")
+MONO_STACK = "'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
 
 DEVELOPER = {
     "name": "Ajeet Kumar",

@@ -7,8 +7,8 @@
    Check `git status` shows no `.env` / `secrets.toml` (both are git-ignored). The CI workflow runs tests, bandit and pip-audit.
 2. share.streamlit.io → *Create app* → repo, branch `main`, main file `app.py`; Advanced settings → Python 3.12.
 3. App settings → **Secrets** (optional, TOML): `FRED_API_KEY = "…"`, `EIA_API_KEY = "…"`. Without keys the app uses FRED's public CSV and Yahoo Finance.
-4. Open **Live Market**: if a provider is rate-limited the page says which one failed and keeps working on cached/bundled data.
-5. Post-deploy checklist: open each of the 14 pages, press ↺ Reset all, switch Data source to Live, press Refresh, run the Improvements sweep.
+4. Open **Oil Market Monitor** and **Global Market Simulation**: if a provider is rate-limited the page says which one failed and keeps working on cached/bundled data.
+5. Post-deploy checklist: open each of the 17 pages (including Global Market Simulation: run it once with Live data and once in Demo mode), press ↺ Reset all, switch Data source to Live, press Refresh, run the Improvements sweep.
 Streamlit Cloud restarts clear runtime caches; first load fits models (≈ 5–20 s).
 
 ## Contact form (Developer page)

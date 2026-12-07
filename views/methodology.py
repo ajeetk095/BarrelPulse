@@ -2,10 +2,10 @@ import streamlit as st
 
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
-ui.page_header("Methodology, data provenance & limitations", "How each number is produced and what could be wrong.", "Methodology")
+ui.page_header("Methodology, data provenance & limitations", "How each number is produced and what could be wrong.", "Research")
 c = G.GWP3Config()
 st.json({"default window": [c.start, c.end], "split": f"{c.train_frac:.0%}/{c.val_frac:.0%}/{1-c.train_frac-c.val_frac:.0%}",
          "features": f"WTI log-return, {c.vol_window}-month rolling std", "HMM": f"{c.n_states} states, Gaussian full covariance, {c.n_seeds} seeds, BIC",

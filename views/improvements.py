@@ -3,11 +3,11 @@ import streamlit as st
 from core import gwp3_charts as X
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
-ui.page_header("Model improvements & sweeps", "Compare justified variants and map accuracy across settings in 3D.", "Improvements")
-cfg = U.sim_controls("imp", "report", groups=("data", "split", "hmm", "bn"))
+ui.page_header("Model improvements & sweeps", "Compare justified variants and map accuracy across settings in 3D.", "Analytics")
+cfg = ctl.sim_controls("imp", "report", groups=("data", "split", "hmm", "bn"))
 rows = []
 with st.spinner("Fitting variants…"):
     from dataclasses import replace
@@ -43,7 +43,7 @@ sw = st.session_state.get("imp.sweep")
 if sw is not None:
     g = sw.pivot(index="train_frac", columns="vol_window", values=which)
     st.plotly_chart(X.fig3d_surface(g, "Accuracy surface", "Volatility window (months)", "Training share", "Accuracy", zrange=(0, 1)), width="stretch")
-    st.button("↺ Clear sweep", on_click=lambda: st.session_state.pop("imp.sweep", None))
+    st.button("Clear sweep", on_click=lambda: st.session_state.pop("imp.sweep", None))
 else:
     st.info("Choose at least two values for each axis and press **Run sweep**.")
 ui.callout("warn", "Do not over-read", "The previous-regime variant approaches the persistence baseline. Sweep surfaces are sensitivity checks, not a way to choose parameters on the test set.")

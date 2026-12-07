@@ -4,13 +4,13 @@ import streamlit as st
 from core import gwp3_charts as X
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
 ui.page_header("Risk & robustness", "Monte-Carlo regime simulation, robustness checks and an illustrative rule. Not investment advice.", "Simulation")
-cfg = U.sim_controls("risk", "latest", groups=("data", "hmm", "bn", "design"))
-U.data_banner(cfg)
-res = U.safe_run(cfg)
+cfg = ctl.sim_controls("risk", "latest", groups=("data", "hmm", "bn", "design"))
+ctl.data_banner(cfg)
+res = ctl.safe_run(cfg)
 if res is None:
     st.stop()
 fit = res.prep.fit; names = fit.names
@@ -22,7 +22,7 @@ c = st.columns(5)
 h = c[0].slider("Horizon (months)", 3, 36, key="risk.mc.h"); n = c[1].select_slider("Paths", [200, 500, 1000, 2000, 5000], key="risk.mc.n")
 seed = c[2].number_input("Random seed", 0, 9999, key="risk.mc.seed")
 start = c[3].selectbox("Starting state", ["Latest month (filtered)", *names], key="risk.mc.start")
-c[4].button("↺ Reset simulation", on_click=lambda: [st.session_state.__setitem__(f"risk.mc.{k}", v) for k, v in DEF.items()])
+c[4].button("Reset simulation", on_click=lambda: [st.session_state.__setitem__(f"risk.mc.{k}", v) for k, v in DEF.items()])
 sp = res.prep.probs_filtered.iloc[-1].values if start.startswith("Latest") else np.eye(len(names))[names.index(start)]
 paths, prob = P.simulate_regimes(fit, sp, h, int(n), int(seed))
 a, b = st.columns(2)
@@ -40,7 +40,7 @@ tr = P.trading_demo(res, blk)
 s = tr["series"].copy()
 s["strategy"] = s["strategy"] - (s["position"].diff().abs().fillna(s["position"].abs()) * cost / 1e4)
 cum = float((1 + s["strategy"]).prod() - 1)
-ui.kpis([("Rule return", U.pct(cum), f"{blk} block, {cost} bp costs", ""), ("Buy & hold", U.pct(tr["buy_hold_cum"]), "same months", ""), ("Position changes", str(tr["n_trades"]), f"{tr['n_months']} months", "stag")])
+ui.kpis([("Rule return", ui.pct(cum), f"{blk} block, {cost} bp costs", ""), ("Buy & hold", ui.pct(tr["buy_hold_cum"]), "same months", ""), ("Position changes", str(tr["n_trades"]), f"{tr['n_months']} months", "stag")])
 st.plotly_chart(X.fig_trading(s), width="stretch")
 ui.callout("warn", "Not evidence of a strategy", "Two dozen months cannot support a Sharpe ratio; slippage, margin and roll costs are ignored.")
 st.subheader("3 · Robustness tables")

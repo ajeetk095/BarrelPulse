@@ -3,13 +3,13 @@ import streamlit as st
 from core import gwp3_charts as X
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
-ui.page_header("Data & splits", "Training / validation / testing definitions, filters and the validation-vs-testing comparison.", "Datasets")
-cfg = U.sim_controls("data", "report", groups=("data", "split", "hmm"))
-U.data_banner(cfg)
-res = U.safe_run(cfg)
+ui.page_header("Data & splits", "Training / validation / testing definitions, filters and the validation-vs-testing comparison.", "Analytics")
+cfg = ctl.sim_controls("data", "report", groups=("data", "split", "hmm"))
+ctl.data_banner(cfg)
+res = ctl.safe_run(cfg)
 if res is None:
     st.stop()
 d = P.describe_splits(res.prep)
@@ -28,8 +28,8 @@ st.plotly_chart(X.fig3d_feature_space(raw[m], lab[m]), width="stretch")
 t = res.tests
 st.subheader("Validation vs testing")
 st.dataframe({"Test": ["Kolmogorov–Smirnov (returns)", "Mann–Whitney U (returns)", t["regime_test"]], "p-value": [t["ks_p"], t["mw_p"], t["regime_p"]]}, width="stretch")
-st.download_button("⬇ Download modelling panel (CSV)", res.prep.raw.to_csv().encode(), "gwp3_panel.csv", "text/csv")
+st.download_button("Download modelling panel (CSV)", res.prep.raw.to_csv().encode(), "gwp3_panel.csv", "text/csv")
 with st.expander("Recorded notebook values (not recomputed)"):
-    U.provenance("recorded"); r = G.RECORDED_NOTEBOOK
+    ui.provenance("recorded"); r = G.RECORDED_NOTEBOOK
     st.write({"split n": r["split"], "KS p": r["ks_p"], "Mann-Whitney p": r["mw_p"], "contingency": r["val_test_contingency"]})
 ui.disclaimer()

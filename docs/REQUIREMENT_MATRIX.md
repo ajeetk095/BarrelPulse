@@ -18,7 +18,7 @@
 | Request | Where | Status |
 |---|---|---|
 | Missing GitHub/Streamlit files | `.github/workflows/ci.yml`, `.streamlit/config.toml` + `secrets.toml.example`, `CONTRIBUTING.md`, `CHANGELOG.md`, `data/README.md`, `docs/USER_GUIDE.md`, `docs/DEPLOYMENT.md` | Done |
-| Interactive pages with parameters/filters | `core/gwp3_ui.py::sim_controls` on 9 analytical pages | Done |
+| Interactive pages with parameters/filters | `ui/controls.py::sim_controls` on 9 analytical pages | Done |
 | Reset parameters and time range | "↺ Reset all" per page (tested on 7 pages) | Done |
 | 3D graphs & simulations | regime space, probability surfaces, Monte-Carlo surface/paths, accuracy sweep | Done |
 | Colourful dark theme | `inject_theme()`, `.streamlit/config.toml` | Done |

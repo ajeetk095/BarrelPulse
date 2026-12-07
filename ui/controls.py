@@ -1,92 +1,12 @@
-"""Small UI helpers for GWP3 pages (insight cards, provenance badges, cached runs)."""
+"""Parameter panels and guarded pipeline runs shared by the analytical pages."""
 from __future__ import annotations
-
-import html
-from datetime import datetime, timezone
 
 import pandas as pd
 import streamlit as st
 
-from . import gwp3_config as G
-from . import gwp3_pipeline as P
-from . import ui_components as ui
-
-
-@st.cache_resource(show_spinner="Fitting HMM and Bayesian networks on the training block…")
-def default_run():
-    return P.run_cached(G.GWP3Config())
-
-
-@st.cache_resource(show_spinner="Fitting model variants…")
-def variants_table():
-    return P.compare_variants()
-
-
-@st.cache_data(show_spinner="Running robustness checks…")
-def robustness():
-    return P.robustness_splits(), P.robustness_states(), P.robustness_seeds()
-
-
-def stamp(res) -> str:
-    last = res.prep.raw.index[-1].strftime("%b %Y")
-    return f"Data to {last} · computed {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}"
-
-
-def insight(title: str, observation: str, evidence: str, interpretation: str, relevance: str,
-            uncertainty: str, timestamp: str) -> None:
-    rows = [("Observation", observation), ("Evidence", evidence), ("Interpretation", interpretation),
-            ("Why it matters", relevance), ("Uncertainty", uncertainty)]
-    body = "".join(f"<div><b>{k}.</b> {html.escape(v)}</div>" for k, v in rows)
-    st.markdown(f'<div class="cc-card"><h4>{html.escape(title)}</h4>{body}'
-                f'<div style="color:#9AA7B1;font-size:.8rem;margin-top:.4rem">{html.escape(timestamp)}</div></div>',
-                unsafe_allow_html=True)
-
-
-def provenance(kind: str) -> None:
-    if kind == "computed":
-        ui.badges([("Computed in this app", "ok"), ("FRED snapshot · 2006–2024 · 4 macro nodes", "info")])
-    elif kind == "recorded":
-        ui.badges([("Recorded from submitted notebook", "warn"), ("not re-run here — data unreachable", "warn")])
-    else:
-        ui.badges([("Verified against Alvi (2018) PDF", "info")])
-
-
-def pct(x: float) -> str:
-    return "n/a" if x != x else f"{100 * x:.1f}%"
-
-
-def df_fmt(df: pd.DataFrame, pct_cols=(), nd: int = 3):
-    f = {c: "{:.1%}" for c in pct_cols}
-    return df.style.format(f, precision=nd)
-
-
-# ---------------------------------------------------------------- theme -----
-_THEME_CSS = """
-.stApp { background: radial-gradient(1200px 600px at 8% -10%, rgba(167,139,250,.16), transparent 60%),
-                     radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.13), transparent 55%),
-                     radial-gradient(900px 600px at 50% 110%, rgba(244,114,182,.10), transparent 60%), #070A0F !important; }
-.cc-title { background: linear-gradient(90deg,#22D3EE,#A78BFA 45%,#F472B6 75%,#FBBF24); -webkit-background-clip:text;
-            background-clip:text; color:transparent; }
-.cc-kicker { color:#22D3EE !important; }
-.block-container { max-width: 1400px !important; }
-.cc-kpi { border-top: 3px solid transparent; border-image: linear-gradient(90deg,#22D3EE,#A78BFA,#F472B6) 1; background: rgba(17,22,27,.85) !important; }
-.cc-kpi .v { background: linear-gradient(90deg,#FBBF24,#FB923C); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.cc-kpi.bear .v { background:none; color:#F87171; } .cc-kpi.bull .v { background:none; color:#34D399; }
-.cc-card { background: linear-gradient(160deg, rgba(34,211,238,.06), rgba(167,139,250,.06)) !important; border-color: rgba(167,139,250,.35) !important; }
-.cc-card h4 { color:#A3E635; }
-.cc-sec { border-image: linear-gradient(90deg,#22D3EE,#F472B6,transparent) 1; }
-.stTabs [aria-selected="true"] { color:#22D3EE !important; border-bottom-color:#22D3EE !important; }
-.stButton > button[kind="primary"] { background: linear-gradient(90deg,#22D3EE,#A78BFA) !important; color:#06080C !important; border:0 !important; }
-.stButton > button:hover { border-color:#F472B6 !important; color:#F472B6 !important; }
-section[data-testid="stSidebar"] { background: linear-gradient(180deg,#0B1018,#0E1220) !important; }
-div[data-testid="stExpander"] { border-color: rgba(34,211,238,.35) !important; }
-.cc-badge.ok { border-color:#34D399; color:#34D399; } .cc-badge.warn { border-color:#FBBF24; color:#FBBF24; }
-"""
-
-
-def inject_theme() -> None:
-    ui.inject_css()
-    st.markdown(f"<style>{_THEME_CSS}</style>", unsafe_allow_html=True)
+from core import gwp3_config as G
+from core import gwp3_pipeline as P
+from . import components as ui
 
 
 # ------------------------------------------------------------- controls -----
@@ -97,7 +17,8 @@ DEFAULTS = {"start": "2006-04", "train_frac": 0.80, "val_frac": 0.10, "vol_windo
 
 
 def _defaults(preset: str) -> dict:
-    return {**DEFAULTS, **PRESETS[preset]}
+    """Page defaults; the initial data source follows the user's choice on the Settings page."""
+    return {**DEFAULTS, "mode": st.session_state.get("settings.data_mode", DEFAULTS["mode"]), **PRESETS[preset]}
 
 
 def _reset(prefix: str, preset: str) -> None:
@@ -117,9 +38,9 @@ def sim_controls(prefix: str, preset: str = "report", groups=("data", "split", "
         st.session_state.setdefault(f"{prefix}.{k}", v)
     k = lambda n: f"{prefix}.{n}"
     nonce = st.session_state.setdefault("nonce", 0)
-    with st.expander("⚙️ Parameters, filters & time range", expanded=True):
+    with st.expander("Parameters, filters & time range", expanded=True, icon=":material/tune:"):
         top = st.columns([3, 1])
-        top[1].button("↺ Reset all", key=k("reset"), on_click=_reset, args=(prefix, preset), width="stretch",
+        top[1].button("Reset all", icon=":material/restart_alt:", key=k("reset"), on_click=_reset, args=(prefix, preset), width="stretch",
                       help="Restore every parameter and the time range on this page to its default.")
         mode = "snapshot"
         if "data" in groups:
@@ -127,7 +48,7 @@ def sim_controls(prefix: str, preset: str = "report", groups=("data", "split", "
             lab = c[0].radio("Data source", ["Bundled snapshot", "Live (fetch now)"], key=k("mode"), horizontal=True,
                              help="Live tries FRED/Yahoo first and falls back to cache, then the bundled snapshot.")
             mode = "live" if lab.startswith("Live") else "snapshot"
-            if c[1].button("⟳ Refresh live data", key=k("refresh")):
+            if c[1].button("Refresh live data", icon=":material/refresh:", key=k("refresh")):
                 st.session_state["nonce"] = nonce + 1
                 P._dataset.cache_clear(); P.run_cached.cache_clear()
                 st.rerun()

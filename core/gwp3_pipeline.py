@@ -294,7 +294,14 @@ def predict(bn, block: pd.DataFrame, fallback: pd.Series) -> tuple[pd.Series, pd
     evidence_nodes = [c for c in block.columns if c != T]
     for idx, row in block.iterrows():
         ev = {c: row[c] for c in evidence_nodes}
+        # PGM-01: a parent configuration never seen in training makes the target CPD uniform,
+        # and idxmax would then silently return the first class. Use the train marginal instead.
+        cpd = bn.cpds.get(T, {})
+        pa_vars = cpd.get("parents", [])
+        unseen = bool(pa_vars) and tuple(ev.get(q) for q in pa_vars) not in cpd.get("table", {})
         try:
+            if unseen:
+                raise B.InferenceError("unseen parent configuration")
             p = B.infer_network(bn, T, ev)
         except B.InferenceError:
             p, nfb = fallback.copy(), nfb + 1

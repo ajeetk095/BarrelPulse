@@ -20,5 +20,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install bandit pip-audit -r requirements.txt
-      - run: bandit -r core views app.py scripts -q
+      - run: bandit -r core ui services views app.py scripts -q
       - run: pip-audit -r requirements.txt

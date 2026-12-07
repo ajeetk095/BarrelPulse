@@ -4,10 +4,10 @@ import streamlit as st
 
 from core import contact
 from core import gwp3_config as G
-from core import ui_components as ui
+from ui import components as ui
 
 d = G.DEVELOPER
-ui.page_header(d["name"], d["headline"], "About the developer")
+ui.page_header(d["name"], d["headline"], "Account")
 st.write(d["intro"])
 a, b = st.columns(2)
 with a:

@@ -5,12 +5,12 @@ from core import bn_engine as B
 from core import gwp3_charts as X
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
-from core import ui_components as ui
+from ui import controls as ctl
+from ui import components as ui
 
-ui.page_header("Scenario explorer", "Set market conditions and read the network's regime probabilities.", "What-if")
-cfg = U.sim_controls("scn", "latest", groups=("data", "split", "bn", "design"))
-res = U.safe_run(cfg)
+ui.page_header("Scenario explorer", "Set market conditions and read the network's regime probabilities.", "Simulation")
+cfg = ctl.sim_controls("scn", "latest", groups=("data", "split", "bn", "design"))
+res = ctl.safe_run(cfg)
 if res is None:
     st.stop()
 bn = res.bn
@@ -27,7 +27,7 @@ for col, n in zip(cols, G.MACRO_NODES):
         v = col.selectbox(n, ["(any)"] + list(bn.states[n]), key=f"{KEY}.{n}")
         if v != "(any)":
             ev[n] = v
-cols[-1].button("↺ Reset scenario", on_click=_rst)
+cols[-1].button("Reset scenario", on_click=_rst)
 try:
     post = B.infer_network(bn, G.TARGET, ev)
 except B.InferenceError as e:

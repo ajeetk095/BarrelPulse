@@ -4,18 +4,18 @@ import streamlit as st
 from core import gwp3_charts as X
 from core import gwp3_config as G
 from core import gwp3_pipeline as P
-from core import gwp3_ui as U
+from ui import controls as ctl
 from core import live_monitor as L
-from core import ui_components as ui
+from ui import components as ui
 
-ui.page_header("Live market & today's regime", "Daily quotes from FRED / EIA / Yahoo Finance and the model's read-out for the latest complete month.", "Live monitor")
+ui.page_header("Oil market monitor", "Daily quotes from FRED / EIA / Yahoo Finance and the model's read-out for the latest complete month.", "Analytics")
 
 @st.cache_data(ttl=1800, show_spinner="Fetching daily quotes (FRED → EIA/Yahoo fallbacks)…")
 def _quotes(nonce: int):
     return L.fetch_monitor()
 
 c = st.columns([1, 1, 3])
-if c[0].button("⟳ Refresh live data", type="primary"):
+if c[0].button("Refresh live data", type="primary"):
     st.session_state["nonce"] = st.session_state.get("nonce", 0) + 1
     _quotes.clear(); P._dataset.cache_clear(); P.run_cached.cache_clear()
     st.rerun()
@@ -50,10 +50,10 @@ else:
                 st.info("No data for this series.")
 
 st.subheader("2 · What the model says for the latest complete month")
-cfg = U.sim_controls("live", "latest", groups=("data", "hmm", "bn"))
+cfg = ctl.sim_controls("live", "latest", groups=("data", "hmm", "bn"))
 from dataclasses import replace
 cfg = replace(cfg, lag=0)
-U.data_banner(cfg)
+ctl.data_banner(cfg)
 try:
     with st.spinner("Computing the latest regime read-out…"):
         v = P.latest_view(cfg)
@@ -70,8 +70,8 @@ b.markdown("**Reading this:** the first bar group is where the HMM places the ma
            "the next groups are model-implied probabilities for *next* month. The Bayesian-network bar is learned with one-month-lagged evidence "
            f"and the **{v['selected_score'].upper()}** score (chosen on validation). Earlier validation showed these models do not reliably beat "
            "a naive 'same as last month' rule — treat this as a descriptive dashboard.")
-U.insight("Today's regime read-out", f"Latest complete month {v['month']:%b %Y}: {v['regime']} regime, {v['months_in_regime']} month(s) long.",
+ui.insight("Today's regime read-out", f"Latest complete month {v['month']:%b %Y}: {v['regime']} regime, {v['months_in_regime']} month(s) long.",
           f"Filtered probabilities {v['filtered'].round(2).to_dict()}; next-month HMM {v['hmm_next'].round(2).to_dict()}.",
           "Regimes are persistent, so next month is most likely the same regime.", "Context for risk monitoring only.",
-          "Monthly resolution; mid-month moves are not reflected; unsupervised labels; small test samples.", U.stamp(P.run_cached(cfg)))
+          "Monthly resolution; mid-month moves are not reflected; unsupervised labels; small test samples.", ui.stamp(P.run_cached(cfg)))
 ui.disclaimer()

@@ -1,0 +1,101 @@
+rank,name,ticker,country,sector,currency,mcap_usd_bn
+1,NVIDIA,NVDA,United States,Information Technology,USD,4237
+2,Apple,AAPL,United States,Information Technology,USD,3726
+3,Alphabet,GOOGL,United States,Communication Services,USD,3475
+4,Microsoft,MSFT,United States,Information Technology,USD,2749
+5,Amazon,AMZN,United States,Consumer Discretionary,USD,2236
+6,Saudi Aramco,2222.SR,Saudi Arabia,Energy,SAR,1766
+7,Broadcom,AVGO,United States,Information Technology,USD,1465
+8,Meta Platforms,META,United States,Communication Services,USD,1447
+9,TSMC,TSM,Taiwan,Information Technology,USD,1427
+10,Tesla,TSLA,United States,Consumer Discretionary,USD,1395
+11,Berkshire Hathaway,BRK-B,United States,Financials,USD,1033
+12,Walmart,WMT,United States,Consumer Staples,USD,991
+13,Eli Lilly,LLY,United States,Health Care,USD,823
+14,JPMorgan Chase,JPM,United States,Financials,USD,793
+15,Exxon Mobil,XOM,United States,Energy,USD,707
+16,Samsung Electronics,005930.KS,South Korea,Information Technology,KRW,697
+17,Johnson & Johnson,JNJ,United States,Health Care,USD,589
+18,Visa,V,United States,Financials,USD,576
+19,Tencent,0700.HK,China,Communication Services,HKD,556
+20,ASML,ASML,Netherlands,Information Technology,USD,497
+21,Mastercard,MA,United States,Financials,USD,446
+22,Costco,COST,United States,Consumer Staples,USD,442
+23,Oracle,ORCL,United States,Information Technology,USD,423
+24,Chevron,CVX,United States,Energy,USD,413
+25,Netflix,NFLX,United States,Communication Services,USD,406
+26,AbbVie,ABBV,United States,Health Care,USD,385
+27,Micron Technology,MU,United States,Information Technology,USD,381
+28,ICBC,1398.HK,China,Financials,HKD,375
+29,SK hynix,000660.KS,South Korea,Information Technology,KRW,372
+30,Palantir,PLTR,United States,Information Technology,USD,350
+31,Bank of America,BAC,United States,Financials,USD,348
+32,Procter & Gamble,PG,United States,Consumer Staples,USD,336
+33,Agricultural Bank of China,1288.HK,China,Financials,HKD,332
+34,AMD,AMD,United States,Information Technology,USD,332
+35,Caterpillar,CAT,United States,Industrials,USD,330
+36,Home Depot,HD,United States,Consumer Discretionary,USD,328
+37,Coca-Cola,KO,United States,Consumer Staples,USD,327
+38,PetroChina,0857.HK,China,Energy,HKD,315
+39,Roche,ROG.SW,Switzerland,Health Care,CHF,314
+40,Cisco,CSCO,United States,Information Technology,USD,306
+41,AstraZeneca,AZN,United Kingdom,Health Care,USD,301
+42,Merck,MRK,United States,Health Care,USD,297
+43,General Electric,GE,United States,Industrials,USD,296
+44,Novartis,NVS,Switzerland,Health Care,USD,288
+45,China Construction Bank,0939.HK,China,Financials,HKD,287
+46,Alibaba,BABA,Hong Kong,Consumer Discretionary,USD,280
+47,HSBC,HSBC,United Kingdom,Financials,USD,277
+48,Applied Materials,AMAT,United States,Information Technology,USD,271
+49,CATL,300750.SZ,China,Industrials,CNY,267
+50,Lam Research,LRCX,United States,Information Technology,USD,267
+51,Shell,SHEL,United Kingdom,Energy,USD,267
+52,LVMH,MC.PA,France,Consumer Discretionary,EUR,265
+53,Kweichow Moutai,600519.SS,China,Consumer Staples,CNY,263
+54,Morgan Stanley,MS,United States,Financials,USD,261
+55,RTX,RTX,United States,Industrials,USD,260
+56,Goldman Sachs,GS,United States,Financials,USD,259
+57,Toyota,TM,Japan,Consumer Discretionary,USD,259
+58,Philip Morris International,PM,United States,Consumer Staples,USD,258
+59,Bank of China,3988.HK,China,Financials,HKD,256
+60,Nestle,NESN.SW,Switzerland,Consumer Staples,CHF,251
+61,Wells Fargo,WFC,United States,Financials,USD,246
+62,UnitedHealth Group,UNH,United States,Health Care,USD,246
+63,GE Vernova,GEV,United States,Industrials,USD,235
+64,International Holding Company,IHC.AD,United Arab Emirates,Industrials,AED,232
+65,T-Mobile US,TMUS,United States,Communication Services,USD,231
+66,Linde,LIN,United Kingdom,Materials,USD,230
+67,IBM,IBM,United States,Information Technology,USD,227
+68,Royal Bank of Canada,RY,Canada,Financials,USD,225
+69,China Mobile,0941.HK,Hong Kong,Communication Services,HKD,222
+70,Intel,INTC,United States,Information Technology,USD,222
+71,McDonald's,MCD,United States,Consumer Discretionary,USD,221
+72,L'Oreal,OR.PA,France,Consumer Staples,EUR,215
+73,PepsiCo,PEP,United States,Consumer Staples,USD,212
+74,Verizon,VZ,United States,Communication Services,USD,212
+75,American Express,AXP,United States,Financials,USD,207
+76,AT&T,T,United States,Communication Services,USD,202
+77,TotalEnergies,TTE,France,Energy,USD,199
+78,Citigroup,C,United States,Financials,USD,198
+79,SAP,SAP,Germany,Information Technology,USD,198
+80,Hermes,RMS.PA,France,Consumer Discretionary,EUR,194
+81,Reliance Industries,RELIANCE.NS,India,Energy,INR,194
+82,NextEra Energy,NEE,United States,Utilities,USD,194
+83,KLA,KLAC,United States,Information Technology,USD,193
+84,Commonwealth Bank of Australia,CBA.AX,Australia,Financials,AUD,192
+85,Amgen,AMGN,United States,Health Care,USD,190
+86,Mitsubishi UFJ Financial,MUFG,Japan,Financials,USD,185
+87,Siemens,SIE.DE,Germany,Industrials,EUR,183
+88,Thermo Fisher Scientific,TMO,United States,Health Care,USD,183
+89,Abbott Laboratories,ABT,United States,Health Care,USD,179
+90,Deutsche Telekom,DTE.DE,Germany,Communication Services,EUR,178
+91,Inditex,ITX.MC,Spain,Consumer Discretionary,EUR,177
+92,TJX Companies,TJX,United States,Consumer Discretionary,USD,177
+93,Texas Instruments,TXN,United States,Information Technology,USD,177
+94,CNOOC,0883.HK,Hong Kong,Energy,HKD,176
+95,BHP Group,BHP,Australia,Materials,USD,176
+96,Gilead Sciences,GILD,United States,Health Care,USD,173
+97,Salesforce,CRM,United States,Information Technology,USD,172
+98,Walt Disney,DIS,United States,Communication Services,USD,171
+99,Charles Schwab,SCHW,United States,Financials,USD,165
+100,Intuitive Surgical,ISRG,United States,Health Care,USD,164
