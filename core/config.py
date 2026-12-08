@@ -233,7 +233,7 @@ MONO_STACK = "'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
 DEVELOPER = {
     "name": "Ajeet Kumar",
     "positioning": "Quantitative Finance · Financial Engineering · Artificial Intelligence · Data Science",
-    "github": "https://github.com/ajeetk095/BarrelPulse/",
+    "github": "https://github.com/ajeetk095",
     "linkedin": "https://www.linkedin.com/in/ajeek095/",
     "photo_candidates": ["ajeet_kumar.jpg", "ajeet_kumar.jpeg", "ajeet_kumar.png", "ajeet_kumar.webp"],
 }
