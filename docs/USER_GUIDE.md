@@ -5,7 +5,7 @@
 ## Pages
 * **Home** — overview dashboard: latest oil regime, last portfolio summary, shortcuts, recent activity (this session), alerts and recommendations.
 * **Global Market Simulation** — see below.
-* **Regime Simulation Lab** — configure data source, time range, splits, HMM and network settings → *Run simulation* (checks first) → 3D regime space, regimes over time, scores, metrics, CSV export.
+* **Regime Simulation Lab** — configure data source, time range, splits, HMM and network settings → *Run simulation* (checks first) → regime space, regimes over time, scores, metrics, CSV export.
 * **Scenario Explorer · Risk & Robustness** — what-if evidence, Monte-Carlo regime paths, robustness tables.
 * **Oil Market Monitor** — daily WTI / VIX / USD from FRED → EIA → Yahoo, plus the model read-out.
 * **Data & Splits · Validation · Forecasting · Improvements** — report-configuration pages with the same parameter panels.

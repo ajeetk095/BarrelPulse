@@ -6,7 +6,7 @@ from core import gwp3_pipeline as P
 from ui import controls as ctl
 from ui import components as ui
 
-ui.page_header("Model improvements & sweeps", "Compare justified variants and map accuracy across settings in 3D.", "Analytics")
+ui.page_header("Model improvements & sweeps", "Compare justified variants and map accuracy across settings.", "Analytics")
 cfg = ctl.sim_controls("imp", "report", groups=("data", "split", "hmm", "bn"))
 rows = []
 with st.spinner("Fitting variants…"):
@@ -31,7 +31,7 @@ ui.cards([("V1 lagged evidence", "Uses last month's evidence for this month's re
           ("V2 filtered labels", "Labels use only data to date (no Viterbi look-ahead)."),
           ("V3 previous-regime node", "Adds regime(t-1); gains mostly reflect persistence."),
           ("V4 expert-seeded start", "Alvi-style warm start for hill climbing.")], per_row=4)
-st.subheader("3D sensitivity sweep — training share × volatility window")
+st.subheader("Sensitivity sweep — training share × volatility window")
 a, b = st.columns(2)
 tfs = a.multiselect("Training shares", [0.6, 0.65, 0.7, 0.75, 0.8, 0.85], default=[0.6, 0.7, 0.8], key="imp.tf")
 vws = b.multiselect("Volatility windows (months)", [2, 3, 4, 6, 9, 12], default=[2, 3, 6, 12], key="imp.vw")

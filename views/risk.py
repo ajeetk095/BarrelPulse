@@ -27,7 +27,7 @@ sp = res.prep.probs_filtered.iloc[-1].values if start.startswith("Latest") else 
 paths, prob = P.simulate_regimes(fit, sp, h, int(n), int(seed))
 a, b = st.columns(2)
 a.plotly_chart(X.fig_fan(prob, names, "Regime probability fan"), width="stretch")
-b.plotly_chart(X.fig3d_mc(prob, names, "3D probability surface"), width="stretch")
+b.plotly_chart(X.fig3d_mc(prob, names, "Probability map"), width="stretch")
 st.plotly_chart(X.fig3d_paths(paths, names), width="stretch")
 A = np.exp(fit.log_A)
 st.caption("Expected spell lengths (months): " + ", ".join(f"{nm} {1/(1-A[i,i]):.1f}" if A[i, i] < 1 else f"{nm} ∞" for i, nm in enumerate(names)))

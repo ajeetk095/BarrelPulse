@@ -2,7 +2,7 @@
 
 MScFE 660 Risk Management · Group 14660 · Developer: Ajeet Kumar. Academic research; **not investment advice**.
 
-*BarrelPulse* (the GWP3 evolution of the CrudeCortex GWP2 project) — HMM regimes + Bayesian networks for crude oil: results, interactive simulations, 3D charts and a live monitor — plus **Global Market Simulation**: live prices of the world's 100 largest companies, filters by country / sector / time range, and Monte-Carlo portfolio risk (VaR, CVaR, drawdown). Dark Streamlit app with one design system.
+*BarrelPulse* (the GWP3 evolution of the CrudeCortex GWP2 project) — HMM regimes + Bayesian networks for crude oil: results, interactive simulations, 2D charts and a live monitor — plus **Global Market Simulation**: live prices of the world's 100 largest companies, filters by country / sector / time range, and Monte-Carlo portfolio risk (VaR, CVaR, drawdown). Dark Streamlit app with one design system.
 
 ## Quick start
 ```bash

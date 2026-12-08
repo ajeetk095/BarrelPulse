@@ -37,7 +37,7 @@ emp, n = B.infer_empirical(bn, G.TARGET, ev)
 st.caption(f"Learned parents of {G.TARGET}: {bn.parents_of(G.TARGET) or 'none'} · training months matching this scenario: {n}")
 if not bn.parents_of(G.TARGET):
     ui.callout("note", "Flat network", "The selected network has no parents for the regime, so evidence does not change the answer. Turn on **Force target connected**, or compare with the empirical frequencies below.")
-st.subheader("3D conditional surface")
+st.subheader("Conditional probability map")
 a, b, c, d = st.columns(4)
 nx = a.selectbox("X node", list(G.MACRO_NODES), 0, key="scn.x"); ny = b.selectbox("Y node", list(G.MACRO_NODES), 2, key="scn.y")
 rg = c.selectbox("Regime", list(G.REGIMES), key="scn.r"); me = d.radio("Source", ["empirical", "network"], key="scn.m", horizontal=True)

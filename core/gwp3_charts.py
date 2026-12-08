@@ -108,44 +108,35 @@ def fig_filtered_probs(P: pd.DataFrame, split: pd.Series) -> go.Figure:
     return _layout(fig, "Causal (forward-filtered) HMM state probabilities, 2006–2024", "Month", "P(state | data to date)", 340)
 
 
-# ----------------------------------------------------------------- 3D -------
-def _scene(fig: go.Figure, title: str, x: str, y: str, z: str, height: int = 520) -> go.Figure:
-    ax = dict(backgroundcolor="rgba(0,0,0,0)", gridcolor=T["border"], showbackground=True, zerolinecolor=T["border"])
-    fig.update_layout(title=dict(text=title, x=0, font=dict(size=16, color=T["text"])), height=height,
-                      paper_bgcolor="rgba(0,0,0,0)", font=dict(color=T["text"]), margin=dict(l=0, r=0, t=56, b=0),
-                      scene=dict(xaxis=dict(title=x, **ax), yaxis=dict(title=y, **ax), zaxis=dict(title=z, **ax),
-                                 bgcolor="rgba(0,0,0,0)", camera=dict(eye=dict(x=1.6, y=1.6, z=0.9))),
-                      legend=dict(orientation="h", y=1.02, x=1, xanchor="right"))
-    return fig
-
-
+# ----------------------------------------------------------------- 2D (formerly 3D) -------
 def fig3d_feature_space(raw: pd.DataFrame, labels: pd.Series) -> go.Figure:
+    """Return x volatility scatter; marker size encodes VIX, colour encodes the HMM regime."""
     fig = go.Figure()
     for r in G.REGIMES:
         m = labels.reindex(raw.index) == r
         if m.any():
             d = raw[m]
-            fig.add_trace(go.Scatter3d(x=100 * d["ret"], y=100 * d["vol"], z=d["VIX"], mode="markers", name=r,
-                                       marker=dict(size=5, color=CM[r], opacity=0.85, line=dict(width=0)),
-                                       text=[f"{i:%b %Y}" for i in d.index],
-                                       hovertemplate="%{text}<br>return %{x:.1f}%<br>3m vol %{y:.1f}%<br>VIX %{z:.1f}<extra>" + r + "</extra>"))
-    return _scene(fig, "3D regime space — return × volatility × VIX (colour = HMM regime)",
-                  "WTI monthly log-return (%)", "3-month rolling vol (%)", "VIX (index pts)")
+            fig.add_trace(go.Scatter(x=100 * d["ret"], y=100 * d["vol"], mode="markers", name=r,
+                                     marker=dict(size=(6 + d["VIX"].clip(lower=0) / 3.0), color=CM[r], opacity=0.8, line=dict(width=0)),
+                                     text=[f"{i:%b %Y}" for i in d.index], customdata=d["VIX"],
+                                     hovertemplate="%{text}<br>return %{x:.1f}%<br>3m vol %{y:.1f}%<br>VIX %{customdata:.1f}<extra>" + r + "</extra>"))
+    return _layout(fig, "Regime space — return × volatility (marker size = VIX, colour = HMM regime)",
+                   "WTI monthly log-return (%)", "3-month rolling vol (%)", 520)
 
 
 def fig3d_surface(grid: pd.DataFrame, title: str, xt: str, yt: str, zt: str, cs: str = "Turbo", zrange=(0, 1)) -> go.Figure:
-    fig = go.Figure(go.Surface(z=grid.values, x=list(grid.columns), y=list(grid.index), colorscale=cs,
-                               cmin=zrange[0], cmax=zrange[1], contours=dict(z=dict(show=True, usecolormap=True, project_z=True)),
-                               colorbar=dict(title=zt, thickness=14)))
-    return _scene(fig, title, xt, yt, zt)
+    fig = go.Figure(go.Heatmap(z=grid.values, x=list(grid.columns), y=list(grid.index), colorscale=cs,
+                               zmin=zrange[0], zmax=zrange[1], colorbar=dict(title=zt, thickness=14),
+                               hovertemplate=xt + ": %{x}<br>" + yt + ": %{y}<br>" + zt + ": %{z:.3f}<extra></extra>"))
+    return _layout(fig, title, xt, yt, 520, legend=False)
 
 
 def fig3d_mc(prob: np.ndarray, names, title: str) -> go.Figure:
     h = np.arange(1, prob.shape[0] + 1)
-    fig = go.Figure(go.Surface(z=prob.T, x=h, y=list(names), colorscale="Plasma", cmin=0, cmax=1,
-                               contours=dict(z=dict(show=True, usecolormap=True, project_z=True)),
-                               colorbar=dict(title="Probability", thickness=14)))
-    return _scene(fig, title, "Months ahead", "Regime", "P(regime)")
+    fig = go.Figure(go.Heatmap(z=prob.T, x=h, y=list(names), colorscale="Plasma", zmin=0, zmax=1,
+                               colorbar=dict(title="Probability", thickness=14),
+                               hovertemplate="month %{x}<br>%{y}: %{z:.3f}<extra></extra>"))
+    return _layout(fig, title, "Months ahead", "Regime", 520, legend=False)
 
 
 def fig3d_paths(paths: np.ndarray, names, n_show: int = 40) -> go.Figure:
@@ -153,11 +144,11 @@ def fig3d_paths(paths: np.ndarray, names, n_show: int = 40) -> go.Figure:
     h = np.arange(1, paths.shape[1] + 1)
     rng = np.random.default_rng(0)
     for i in rng.choice(len(paths), size=min(n_show, len(paths)), replace=False):
-        fig.add_trace(go.Scatter3d(x=h, y=[i] * len(h), z=paths[i] + rng.normal(0, .03, len(h)), mode="lines",
-                                   line=dict(width=3, color=h, colorscale="Viridis"), showlegend=False,
-                                   hovertemplate="month %{x}<extra></extra>"))
-    fig.update_layout(scene=dict(zaxis=dict(tickvals=list(range(len(names))), ticktext=list(names))))
-    return _scene(fig, "Simulated regime paths (each line = one Monte-Carlo path)", "Months ahead", "Path #", "Regime")
+        fig.add_trace(go.Scatter(x=h, y=paths[i] + rng.normal(0, .03, len(h)), mode="lines", showlegend=False,
+                                 line=dict(width=1.5, color=T["info"]), opacity=0.35,
+                                 hovertemplate="month %{x}<extra></extra>"))
+    fig.update_yaxes(tickvals=list(range(len(names))), ticktext=list(names))
+    return _layout(fig, "Simulated regime paths (each line = one Monte-Carlo path)", "Months ahead", "Regime", 520, legend=False)
 
 
 def fig_fan(prob: np.ndarray, names, title: str) -> go.Figure:

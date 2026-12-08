@@ -1,4 +1,6 @@
 # Changelog
+## 4.0.1 — Charts
+* All 3D charts converted to 2D (regime space scatter, probability heat-maps, Monte-Carlo heat-map and path lines). Nothing else changed.
 ## 4.0.0 — Refactor, UI/UX overhaul, Global Market Simulation
 * **New page — Global Market Simulation:** top-100 companies (PwC / S&P Global, 31 Mar 2026) · filters by country, sector, search, sort, top-N · time ranges 1M–10Y/YTD/custom · live Yahoo prices with FX → USD · correlated-GBM or bootstrap Monte-Carlo · VaR / CVaR / drawdown / risk shares · CSV exports · optional demo mode (labelled synthetic).
 * **Structure:** new `ui/` (design system, components, controls, header/footer, navigation registry) and `services/market/` packages; `core/ui_components.py` and `core/gwp3_ui.py` replaced by `ui/`; removed `archive/draft_v0` and ~350 lines of unused GWP2 chart builders.

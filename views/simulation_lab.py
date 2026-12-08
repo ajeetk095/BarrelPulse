@@ -80,14 +80,14 @@ ui.kpis([("Months used", str(len(res.prep.panel)), f"{res.prep.raw.index[0]:%b %
          ("Test acc.", ui.pct(m_t["accuracy"]), f"majority {ui.pct(m_t['majority_acc'])}", "bear" if m_t["accuracy"] < m_t["majority_acc"] else "bull")])
 if m_t["accuracy"] < m_t["majority_acc"]:
     ui.callout("warn", "Below the naive baseline", "With these settings the network does not beat always predicting the most common regime on the test block.")
-t1, t2, t3, t4 = st.tabs(["3D regime space", "Regimes over time", "Network & scores", "Metrics & export"])
+t1, t2, t3, t4 = st.tabs(["Regime space", "Regimes over time", "Network & scores", "Metrics & export"])
 with t1:
     only = st.multiselect("Show regimes", list(G.REGIMES), default=list(G.REGIMES), key="lab.show")
     lab = res.prep.regimes_viterbi
     raw = res.prep.raw
     if only:
         st.plotly_chart(X.fig3d_feature_space(raw[lab.isin(only)], lab[lab.isin(only)]), width="stretch")
-        st.caption("Drag to rotate, scroll to zoom. Features and labels as defined in Methodology.")
+        st.caption("Hover for details, scroll to zoom. Features and labels as defined in Methodology.")
     else:
         ui.empty_state("No regime selected", "Pick at least one regime to draw the chart.")
 with t2:
