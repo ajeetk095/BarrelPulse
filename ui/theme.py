@@ -20,7 +20,7 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, selec
 .stApp {{ background: radial-gradient(1100px 520px at 12% -8%, rgba(34,211,238,.10), transparent 60%), var(--bg); color: var(--text); }}
 header[data-testid="stHeader"] {{ background: rgba(11,15,20,.85); backdrop-filter: blur(6px); }}
 #MainMenu, footer {{ visibility: hidden; }}
-.block-container {{ max-width: var(--content-w) !important; padding: var(--s5) var(--s5) var(--s6) var(--s5); }}
+.block-container {{ max-width: var(--content-w) !important; padding: 4.5rem var(--s5) var(--s6) var(--s5); }}
 h1,h2,h3,h4 {{ letter-spacing:-.01em; font-weight:600; color:var(--text); }}
 h1 {{ font-size:2rem; }} h2 {{ font-size:1.45rem; margin-top:var(--s5); }} h3 {{ font-size:1.15rem; }}
 p, li {{ font-size:1rem; line-height:1.6; }}
@@ -97,9 +97,9 @@ div[data-testid="stMetric"] {{ background:var(--surface); border:1px solid var(-
 div[data-testid="stVerticalBlockBorderWrapper"] {{ border-radius:var(--r-card); }}
 
 /* responsive: laptop → tablet → phone */
-@media (max-width: 1100px) {{ .block-container {{ padding:var(--s4); }} .bp-hero .big {{ font-size:2.2rem; }} }}
+@media (max-width: 1100px) {{ .block-container {{ padding:4.5rem var(--s4) var(--s4) var(--s4); }} .bp-hero .big {{ font-size:2.2rem; }} }}
 @media (max-width: 760px) {{
-  .block-container {{ padding:var(--s3); }} .bp-hero {{ padding:var(--s4); }} .bp-hero .big {{ font-size:1.8rem; }}
+  .block-container {{ padding:4.5rem var(--s3) var(--s3) var(--s3); }} .bp-hero {{ padding:var(--s4); }} .bp-hero .big {{ font-size:1.8rem; }}
   .bp-title {{ font-size:1.6rem; }} .bp-kpi .v {{ font-size:1.35rem; }}
 }}
 """
