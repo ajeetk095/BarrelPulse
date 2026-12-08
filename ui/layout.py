@@ -56,7 +56,7 @@ def render_footer() -> None:
     d = G.DEVELOPER
     st.markdown('<div class="bp-foot" role="contentinfo">', unsafe_allow_html=True)
     a, b, c, e = st.columns([2.2, 1.4, 1.4, 1.4])
-    a.markdown(f"**{C.APP_NAME}** · v{C.APP_VERSION}  \n{C.COURSE}, {C.ASSIGNMENT}  \n© {year} {d['name']} · {C.GROUP}. Academic research — not investment advice.")
+    a.markdown(f"**{C.APP_NAME}** · v{C.APP_VERSION}  \n{C.COURSE}, {C.ASSIGNMENT}, {C.GITHUB_REPO}  \n© {year} {d['name']} · {C.GROUP}. Academic research — not investment advice.")
     with b:
         st.caption("Help")
         st.page_link("views/about.py", label="About")
@@ -68,5 +68,5 @@ def render_footer() -> None:
     with e:
         st.caption("Legal")
         st.page_link("views/legal.py", label="Terms & Privacy")
-        st.link_button("Source on GitHub", d["GITHUB_REPO"], type="tertiary", icon=":material/code:")
+        st.link_button("Source on GitHub", c["GITHUB_REPO"], type="tertiary", icon=":material/code:")
     st.markdown("</div>", unsafe_allow_html=True)
