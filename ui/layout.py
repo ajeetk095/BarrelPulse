@@ -68,5 +68,5 @@ def render_footer() -> None:
     with e:
         st.caption("Legal")
         st.page_link("views/legal.py", label="Terms & Privacy")
-        st.link_button("Source on GitHub", d["GITHUB"], type="tertiary", icon=":material/code:")
+        st.link_button("Source on GitHub", d["github"], type="tertiary", icon=":material/code:")
     st.markdown("</div>", unsafe_allow_html=True)
